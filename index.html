@@ -192,9 +192,148 @@
     .foot-top{grid-template-columns:1fr 1fr} .clk{display:none}
   }
   @media(max-width:560px){ .res-grid{grid-template-columns:1fr} .makes-row{grid-template-columns:1fr} .make.feat{grid-column:span 1} }
+
+  /* ===== STICKY NAV ===== */
+  .snav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,3vw,40px);background:rgba(12,12,14,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .snav.show{transform:translateY(0);}
+  .snav .nav-links a{color:var(--txt);}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:24px;height:2px;background:var(--txt);transition:.25s;border-radius:2px;}
+  .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.x span:nth-child(2){opacity:0;}
+  .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .mob{position:fixed;inset:0;z-index:79;background:rgba(12,12,14,.97);backdrop-filter:blur(16px);
+    display:flex;flex-direction:column;justify-content:center;gap:4px;padding:40px;
+    opacity:0;pointer-events:none;transition:opacity .3s;}
+  .mob.open{opacity:1;pointer-events:auto;}
+  .mob a{font-size:30px;font-weight:600;letter-spacing:-1px;color:var(--txt);padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+  .mob a:hover{color:var(--acc);}
+
+  /* ===== FLEET ===== */
+  .fleet-sec{padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px);max-width:1320px;margin:0 auto;}
+  .fleet-sec .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px;}
+  .fleet-sec .head h2{font-weight:500;font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px;}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .fchip{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:10px 20px;border-radius:30px;
+    font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;}
+  .fchip:hover{color:var(--txt);border-color:rgba(255,255,255,.22);}
+  .fchip.active{background:var(--acc);color:#0c0c0e;border-color:var(--acc);font-weight:600;}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s;}
+  .vcard:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22);}
+  .vcard .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0f0f11;}
+  .vcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .vcard:hover .ph img{transform:scale(1.06);}
+  .vcard .cat{position:absolute;top:12px;left:12px;background:rgba(12,12,14,.7);backdrop-filter:blur(6px);
+    font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);padding:5px 11px;border-radius:20px;}
+  .vcard .body{padding:18px 18px 20px;}
+  .vcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .vcard h4{font-weight:600;font-size:18px;letter-spacing:-.3px;}
+  .vcard .pr{font-weight:600;font-size:16px;white-space:nowrap;}
+  .vcard .pr small{color:var(--mut);font-size:12px;font-weight:400;}
+  .vcard .mini{display:flex;gap:16px;margin-top:14px;color:var(--mut);font-size:12px;}
+  .vcard .mini b{color:var(--txt);font-weight:600;}
+  .vcard .view{margin-top:16px;display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);padding-top:14px;font-size:13px;font-weight:600;color:var(--acc);}
+
+  /* ===== MODAL ===== */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(6,6,8,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;}
+  .modal.open{opacity:1;pointer-events:auto;}
+  .modal-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;
+    width:min(940px,100%);max-height:92vh;overflow:auto;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .modal.open .modal-card{transform:none;}
+  @media(min-width:760px){.modal{align-items:center;padding:20px}.modal-card{border-radius:var(--r);}}
+  .modal-img{position:relative;aspect-ratio:21/9;overflow:hidden;}
+  .modal-img img{width:100%;height:100%;object-fit:cover;}
+  .modal-img .giantbg{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;
+    font-size:clamp(60px,12vw,150px);color:rgba(255,255,255,.10);letter-spacing:-4px;pointer-events:none;z-index:2;}
+  .modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:none;
+    background:rgba(12,12,14,.7);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:3;}
+  .modal-close:hover{background:var(--acc);color:#0c0c0e;}
+  .modal-body{padding:clamp(22px,3vw,38px);}
+  .modal-body .mh{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;}
+  .modal-body h3{font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:-.5px;margin-top:4px;}
+  .modal-body .cat2{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);}
+  .modal-body .pr2{font-weight:700;font-size:30px;}
+  .modal-body .pr2 small{font-size:14px;color:var(--mut);font-weight:400;}
+  .modal-body p.blurb{color:var(--mut);line-height:1.7;margin:18px 0 24px;max-width:560px;}
+  .modal-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+  .modal-specs .sp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .modal-specs .sp b{font-size:22px;font-weight:600;}
+  .modal-specs .sp b small{font-size:11px;color:var(--mut);font-weight:400;}
+  .modal-specs .sp span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);display:block;margin-top:4px;}
+  @media(max-width:560px){.modal-specs{grid-template-columns:1fr 1fr;}}
+
+  /* ===== CONFIRM ===== */
+  .confirm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;
+    background:rgba(6,6,8,.78);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s;}
+  .confirm.open{opacity:1;pointer-events:auto;}
+  .confirm-card{background:var(--panel);border:1px solid rgba(228,255,61,.3);border-radius:var(--r);
+    padding:clamp(28px,4vw,44px);width:min(460px,100%);text-align:center;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .confirm.open .confirm-card{transform:none;}
+  .confirm-card .tick{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 22px;}
+  .confirm-card h3{font-weight:600;font-size:26px;margin-bottom:8px;}
+  .confirm-card p{color:var(--mut);font-size:14px;line-height:1.6;}
+  .confirm-card .err{color:#ff6b5e;}
+  .confirm-card .ref{margin:22px 0;padding:16px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--mut);}
+  .confirm-card .ref b{display:block;color:var(--acc);font-size:22px;letter-spacing:2px;margin-top:4px;font-variant-numeric:tabular-nums;}
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ===== TOASTS ===== */
+  .toasts{position:fixed;left:20px;bottom:20px;z-index:90;display:flex;flex-direction:column;gap:10px;max-width:300px;}
+  .toast{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;
+    display:flex;gap:11px;align-items:center;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);
+    transform:translateX(-130%);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
+  .toast.show{transform:none;}
+  .toast .dotg{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);flex-shrink:0;}
+  .toast .tx{font-size:12.5px;line-height:1.4;} .toast .tx b{font-weight:600;} .toast .tx span{color:var(--mut);}
+  @media(max-width:560px){.toasts{left:12px;right:12px;bottom:12px;max-width:none;}}
+
+  /* ===== CAROUSEL nav ===== */
+  .feat-nav{position:absolute;bottom:5%;right:0;display:flex;gap:10px;z-index:6;}
+  .feat-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    color:var(--txt);cursor:pointer;display:grid;place-items:center;transition:all .2s;}
+  .feat-nav button:hover{border-color:var(--acc);background:var(--acc);color:#0c0c0e;}
+  .ghost{cursor:pointer;transition:opacity .3s,transform .3s;}
+  .ghost:hover{opacity:.34 !important;}
+  .feat-car,.giant{transition:opacity .3s,transform .3s;}
+  .feat-stage.swap .feat-car{opacity:0;transform:translateY(8px) scale(.97);}
+  .feat-stage.swap .giant{opacity:0;}
+  .fld select.flash{border-color:var(--acc);box-shadow:0 0 0 3px rgba(228,255,61,.2);}
+  @media(max-width:920px){ .snav .nav-links{display:none} .burger{display:flex} .feat-nav{bottom:auto;top:0;right:0;} }
 </style>
 </head>
 <body>
+
+  <!-- sticky nav (appears on scroll) -->
+  <div class="snav" id="snav">
+    <div class="logo"><span class="glyph"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L12 5l7 14-7-4z" fill="#0c0c0e"/></svg></span>NOIR</div>
+    <nav class="nav-links">
+      <a onclick="go('fleet')">Vehicles</a>
+      <a onclick="go('feature')">Featured</a>
+      <a onclick="go('service')">Service</a>
+      <a onclick="go('reserve')">Reserve</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="pill" onclick="go('reserve')">Book a car</button>
+      <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div class="mob" id="mob">
+    <a onclick="go('fleet')">Vehicles</a>
+    <a onclick="go('feature')">Featured</a>
+    <a onclick="go('service')">Service</a>
+    <a onclick="go('reserve')">Reserve</a>
+  </div>
 
   <!-- ============ HERO ============ -->
   <section class="stage">
@@ -206,7 +345,7 @@
         <div class="logo"><span class="glyph"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L12 5l7 14-7-4z" fill="#0c0c0e"/></svg></span>NOIR</div>
         <nav class="nav-links">
           <a onclick="go('reserve')">Reservations</a>
-          <a onclick="go('feature')">Vehicles</a>
+          <a onclick="go('fleet')">Vehicles</a>
           <a onclick="go('service')">Locations</a>
           <a onclick="go('makes')">Car Sales</a>
           <a onclick="go('about')">For Business</a>
@@ -250,29 +389,52 @@
   <!-- ============ FEATURE ============ -->
   <section class="feature" id="feature">
     <div class="feat-top">
-      <span class="tag">GT-R</span>
-      <span class="mk"><svg viewBox="0 0 40 24" fill="none"><path d="M2 18C8 6 16 6 20 12s12 6 18-6" stroke="#E4FF3D" stroke-width="2" stroke-linecap="round"/></svg>AURUM</span>
+      <span class="tag" id="featTag">GT · 001</span>
+      <span class="mk"><svg viewBox="0 0 40 24" fill="none"><path d="M2 18C8 6 16 6 20 12s12 6 18-6" stroke="#E4FF3D" stroke-width="2" stroke-linecap="round"/></svg><span id="featMk">AURUM</span></span>
     </div>
-    <div class="feat-stage">
-      <h2 class="giant">AURUM</h2>
-      <img class="ghost l" src="https://images.unsplash.com/photo-1611900713725-864f48309d67?w=400&q=60&auto=format&fit=crop" onerror="this.style.display='none'">
-      <img class="ghost r" src="https://images.unsplash.com/photo-1617646131887-f4da5b39ade4?w=400&q=60&auto=format&fit=crop" onerror="this.style.display='none'">
+    <div class="feat-stage" id="featStage">
+      <h2 class="giant" id="featGiant">AURUM</h2>
+      <img class="ghost l" id="ghostL" onclick="cycle(-1)" onerror="this.style.display='none'">
+      <img class="ghost r" id="ghostR" onclick="cycle(1)" onerror="this.style.display='none'">
       <div class="platform"></div>
-      <img class="feat-car" src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1400&q=75&auto=format&fit=crop" alt="featured car" onerror="this.style.display='none'">
-      <div class="slider"><span class="dot"></span></div>
+      <img class="feat-car" id="featCar" alt="featured car" onerror="this.style.display='none'">
+      <div class="slider"><span class="dot" id="featDot"></span></div>
+      <div class="feat-nav">
+        <button onclick="cycle(-1)" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button onclick="cycle(1)" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
     <div class="feat-info">
       <div>
-        <h3>AURUM F-Type GT-R</h3>
-        <p class="desc">Every tap of the accelerator is a gut punch. A special engine, a small talisman against the boredom of daily life.</p>
+        <h3 id="featName">AURUM F-Type GT-R</h3>
+        <p class="desc" id="featDesc">Every tap of the accelerator is a gut punch.</p>
       </div>
       <div class="specs">
-        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="#fff" stroke-width="1.6"/></svg><b>450<small>mi</small></b><span>Mileage</span></div>
-        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 18a8 8 0 1116 0" stroke="#fff" stroke-width="1.6"/><path d="M12 18l5-6" stroke="#fff" stroke-width="1.6"/></svg><b>280<small>km/h</small></b><span>Top speed</span></div>
-        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M4 9h16M9 3v4M15 3v4" stroke="#fff" stroke-width="1.6"/></svg><b>2024</b><span>Year</span></div>
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="#fff" stroke-width="1.6"/></svg><b id="featHp">563<small>hp</small></b><span>Power</span></div>
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 18a8 8 0 1116 0" stroke="#fff" stroke-width="1.6"/><path d="M12 18l5-6" stroke="#fff" stroke-width="1.6"/></svg><b id="featTop">280<small>km/h</small></b><span>Top speed</span></div>
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M4 9h16M9 3v4M15 3v4" stroke="#fff" stroke-width="1.6"/></svg><b id="featYr">2024</b><span>Year</span></div>
       </div>
-      <button class="pill" onclick="go('reserve')">View details</button>
+      <button class="pill" onclick="reserveCar(featIdx)">Reserve this</button>
     </div>
+  </section>
+
+  <!-- ============ FLEET ============ -->
+  <section class="fleet-sec" id="fleet">
+    <div class="head">
+      <div>
+        <div class="label">THE FLEET</div>
+        <h2 style="margin-top:14px">Pick your machine.</h2>
+      </div>
+      <p class="dim" style="max-width:260px;font-size:13.5px">Every car detailed, fuelled and delivered anywhere in NYC. Tap one for the full details.</p>
+    </div>
+    <div class="filters" id="filters">
+      <div class="fchip active" data-f="all">All</div>
+      <div class="fchip" data-f="Supercar">Supercars</div>
+      <div class="fchip" data-f="GT">Grand Tourers</div>
+      <div class="fchip" data-f="Sedan">Sedans</div>
+      <div class="fchip" data-f="Convertible">Convertibles</div>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
   </section>
 
   <!-- ============ MAKES ============ -->
@@ -313,13 +475,7 @@
       <p class="sub">Pick a car, your dates, and where to drop the keys. Your total updates live.</p>
       <div class="res-grid">
         <div class="fld"><label>Vehicle</label>
-          <select id="car">
-            <option data-p="890">Asteria SV — $890/day</option>
-            <option data-p="540">Aurum GT-R — $540/day</option>
-            <option data-p="760">Corsa Sprint — $760/day</option>
-            <option data-p="420">Regent Saloon — $420/day</option>
-            <option data-p="610">Bellini Cabrio — $610/day</option>
-          </select>
+          <select id="car"></select>
         </div>
         <div class="fld"><label>Pick-up</label><input type="date" id="d1"></div>
         <div class="fld"><label>Return</label><input type="date" id="d2"></div>
@@ -330,7 +486,7 @@
           <div class="total"><span>Total</span><b id="total">$0</b></div>
           <div class="live-tag" style="margin-top:10px"><i></i><span id="avail">17 cars available in NYC right now</span></div>
         </div>
-        <button class="pill" style="padding:16px 34px;font-size:15px">Confirm reservation →</button>
+        <button class="pill" id="confirmBtn" style="padding:16px 34px;font-size:15px">Confirm reservation →</button>
       </div>
     </div>
   </section>
@@ -368,6 +524,32 @@
     <div class="copyr"><span>© 2026 NOIR Motors</span><span>Manhattan · Brooklyn · Queens · Bronx · Staten Island</span></div>
   </footer>
 
+  <!-- ============ MODAL (car detail) ============ -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-img">
+        <div class="giantbg" id="mGiant"></div>
+        <img id="mImg" alt="">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="mh">
+          <div><div class="cat2" id="mCat"></div><h3 id="mName"></h3></div>
+          <div class="pr2" id="mPrice"></div>
+        </div>
+        <p class="blurb" id="mBlurb"></p>
+        <div class="modal-specs" id="mSpecs"></div>
+        <button class="pill" style="padding:15px 32px;font-size:15px;width:100%" id="mReserve">Reserve this car →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRM ============ -->
+  <div class="confirm" id="confirm"><div class="confirm-card" id="confirmCard"></div></div>
+
+  <!-- ============ TOASTS ============ -->
+  <div class="toasts" id="toasts"></div>
+
 <script>
   function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 
@@ -385,16 +567,145 @@
     document.getElementById('avail').textContent=n+' cars available in NYC right now';
   },3400);
 
-  /* live price calculator */
+  /* ===== DATA ===== */
+  const CARS=[
+    {id:0,name:'Aurum F-Type GT-R',mk:'AURUM',cat:'GT',price:540,hp:563,top:280,year:2024,seats:4,
+     img:'1511919884226-fd3cad34687c',blurb:'Every tap of the accelerator is a gut punch. A special engine, a small talisman against the boredom of daily life.'},
+    {id:1,name:'Asteria SV',mk:'ASTERIA',cat:'Supercar',price:890,hp:769,top:350,year:2025,seats:2,
+     img:'1617646131887-f4da5b39ade4',blurb:'The flagship of the hyper collection. Scissor doors, a screaming engine and a presence that stops traffic on Fifth Avenue.'},
+    {id:2,name:'Corsa Sprint',mk:'CORSA',cat:'Supercar',price:760,hp:641,top:330,year:2024,seats:2,
+     img:'1582258514015-1be36bef6e19',blurb:'Italian thoroughbred. Razor steering, a soundtrack worth the rental alone, and enough drama for any night out.'},
+    {id:3,name:'Phantom Eclipse',mk:'PHANTOM',cat:'GT',price:620,hp:503,top:300,year:2024,seats:4,
+     img:'1611900713725-864f48309d67',blurb:'A grand tourer built to swallow bridges and tunnels whole. Effortless pace wrapped in quiet luxury.'},
+    {id:4,name:'Noctis Saloon',mk:'NOCTIS',cat:'Sedan',price:410,hp:395,top:250,year:2024,seats:5,
+     img:'1724391114112-c83ad59f1d5f',blurb:'Discreet power for the boardroom and beyond. The car you arrive in when you have nothing left to prove.'},
+    {id:5,name:'Soleil Cabrio',mk:'SOLEIL',cat:'Convertible',price:580,hp:444,top:270,year:2024,seats:4,
+     img:'1672512261420-5f5f3e8f0dff',blurb:'Top down, river breeze, city lights. A convertible made for golden hour along the West Side Highway.'}
+  ];
+  const IMG=(id,w=900)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=74&auto=format&fit=crop`;
+
+  /* ===== FLEET GRID + FILTER ===== */
+  const vgrid=document.getElementById('vgrid');
+  function renderFleet(f='all'){
+    vgrid.innerHTML=CARS.filter(c=>f==='all'||c.cat===f).map(c=>`
+      <div class="vcard" onclick="openModal(${c.id})">
+        <div class="ph"><span class="cat">${c.cat}</span><img src="${IMG(c.img)}" onerror="this.style.opacity=0" alt="${c.name}"></div>
+        <div class="body">
+          <div class="row"><h4>${c.name}</h4><div class="pr">$${c.price}<small>/day</small></div></div>
+          <div class="mini"><span><b>${c.hp}</b> hp</span><span><b>${c.top}</b> km/h</span><span><b>${c.seats}</b> seats</span></div>
+          <div class="view">View details <span>→</span></div>
+        </div>
+      </div>`).join('');
+  }
+  renderFleet();
+  document.getElementById('filters').addEventListener('click',e=>{
+    const c=e.target.closest('.fchip');if(!c)return;
+    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');renderFleet(c.dataset.f);
+  });
+
+  /* ===== MODAL ===== */
+  const modal=document.getElementById('modal');
+  function openModal(id){
+    const c=CARS[id];
+    document.getElementById('mImg').src=IMG(c.img,1400);
+    document.getElementById('mGiant').textContent=c.mk;
+    document.getElementById('mCat').textContent=c.cat;
+    document.getElementById('mName').textContent=c.name;
+    document.getElementById('mPrice').innerHTML=`$${c.price}<small>/day</small>`;
+    document.getElementById('mBlurb').textContent=c.blurb;
+    document.getElementById('mSpecs').innerHTML=`
+      <div class="sp"><b>${c.hp}</b><span>Horsepower</span></div>
+      <div class="sp"><b>${c.top}<small> km/h</small></b><span>Top speed</span></div>
+      <div class="sp"><b>${c.seats}</b><span>Seats</span></div>
+      <div class="sp"><b>${c.year}</b><span>Year</span></div>`;
+    document.getElementById('mReserve').onclick=()=>{closeModal();reserveCar(id);};
+    modal.classList.add('open');document.body.style.overflow='hidden';
+  }
+  function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeConfirm();}});
+
+  /* ===== AURUM CAROUSEL ===== */
+  let featIdx=0;
+  function paintFeature(){
+    const c=CARS[featIdx],stage=document.getElementById('featStage');
+    stage.classList.add('swap');
+    setTimeout(()=>{
+      document.getElementById('featGiant').textContent=c.mk;
+      document.getElementById('featMk').textContent=c.mk;
+      document.getElementById('featTag').textContent=c.cat+' · '+String(featIdx+1).padStart(3,'0');
+      document.getElementById('featCar').src=IMG(c.img,1400);
+      document.getElementById('featName').textContent=c.name;
+      document.getElementById('featDesc').textContent=c.blurb;
+      document.getElementById('featHp').innerHTML=c.hp+'<small>hp</small>';
+      document.getElementById('featTop').innerHTML=c.top+'<small>km/h</small>';
+      document.getElementById('featYr').textContent=c.year;
+      const prev=(featIdx-1+CARS.length)%CARS.length,next=(featIdx+1)%CARS.length;
+      document.getElementById('ghostL').src=IMG(CARS[prev].img,400);
+      document.getElementById('ghostR').src=IMG(CARS[next].img,400);
+      document.getElementById('featDot').style.left=(8+featIdx*(84/(CARS.length-1)))+'%';
+      stage.classList.remove('swap');
+    },170);
+  }
+  function cycle(d){featIdx=(featIdx+d+CARS.length)%CARS.length;paintFeature();}
+  paintFeature();
+
+  /* ===== BOOKING SELECT + LIVE CALC ===== */
   const car=document.getElementById('car'),d1=document.getElementById('d1'),d2=document.getElementById('d2');
+  car.innerHTML=CARS.map(c=>`<option data-p="${c.price}" value="${c.id}">${c.name} — $${c.price}/day</option>`).join('');
   const td=new Date(),t2=new Date(Date.now()+2*864e5);
-  d1.value=td.toISOString().slice(0,10);d2.value=t2.toISOString().slice(0,10);
+  d1.value=td.toISOString().slice(0,10);d2.value=t2.toISOString().slice(0,10);d1.min=td.toISOString().slice(0,10);
   function calc(){
     const p=+car.selectedOptions[0].dataset.p;
     let days=Math.max(1,Math.round((new Date(d2.value)-new Date(d1.value))/864e5));
     document.getElementById('total').textContent='$'+(p*days).toLocaleString();
   }
   [car,d1,d2].forEach(e=>e.addEventListener('change',calc));calc();
+  function reserveCar(id){car.value=String(id);calc();go('reserve');car.classList.add('flash');setTimeout(()=>car.classList.remove('flash'),700);}
+
+  /* ===== CONFIRM FLOW ===== */
+  const confirmEl=document.getElementById('confirm');
+  document.getElementById('confirmBtn').addEventListener('click',()=>{
+    const p1=new Date(d1.value),p2=new Date(d2.value),card=document.getElementById('confirmCard');
+    if(!d1.value||!d2.value||p2<=p1){
+      card.innerHTML=`<div class="tick" style="background:#ff6b5e"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 7v6M12 16v.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <h3>Check your dates</h3><p class="err">Your return date needs to be after your pick-up date.</p>
+        <button class="pill" style="margin-top:22px;width:100%;padding:14px" onclick="closeConfirm()">Got it</button>`;
+    } else {
+      const c=CARS[+car.value],days=Math.max(1,Math.round((p2-p1)/864e5)),ref='NOIR-'+Math.floor(100000+Math.random()*899999);
+      card.innerHTML=`<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-11" stroke="#0c0c0e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>You're booked.</h3><p>Your ${c.name} will be delivered to ${document.getElementById('addr').value||'your address'}. We'll text you the moment it's on the way.</p>
+        <div class="ref">Booking reference<b>${ref}</b></div>
+        <p style="font-size:13px">${days} day${days>1?'s':''} · $${(c.price*days).toLocaleString()} total</p>
+        <button class="pill" style="margin-top:22px;width:100%;padding:14px" onclick="closeConfirm()">Done</button>`;
+    }
+    confirmEl.classList.add('open');document.body.style.overflow='hidden';
+  });
+  function closeConfirm(){confirmEl.classList.remove('open');document.body.style.overflow='';}
+  confirmEl.addEventListener('click',e=>{if(e.target===confirmEl)closeConfirm();});
+
+  /* ===== SCROLL REVEAL ===== */
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+  document.querySelectorAll('.about,.feature,.fleet-sec,.makes,.service,.reserve').forEach(s=>{s.classList.add('reveal');io.observe(s);});
+
+  /* ===== STICKY NAV + MOBILE MENU ===== */
+  const snav=document.getElementById('snav');
+  addEventListener('scroll',()=>{snav.classList.toggle('show',scrollY>innerHeight*0.7);});
+  function toggleMenu(){document.getElementById('mob').classList.toggle('open');document.getElementById('burger').classList.toggle('x');}
+  document.querySelectorAll('#mob a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mob').classList.remove('open');document.getElementById('burger').classList.remove('x');}));
+
+  /* ===== LIVE TOASTS ===== */
+  const HOODS=['SoHo','TriBeCa','the Upper East Side','Williamsburg','Chelsea','the Financial District','Long Island City','Greenwich Village'];
+  const toasts=document.getElementById('toasts');
+  function popToast(){
+    const c=CARS[Math.floor(Math.random()*CARS.length)],h=HOODS[Math.floor(Math.random()*HOODS.length)];
+    const t=document.createElement('div');t.className='toast';
+    t.innerHTML=`<span class="dotg"></span><div class="tx"><b>Just reserved</b> <span>· someone in ${h} booked the ${c.name}</span></div>`;
+    toasts.appendChild(t);requestAnimationFrame(()=>t.classList.add('show'));
+    setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),460);},5200);
+  }
+  setTimeout(popToast,4000);setInterval(popToast,9000);
 
   /* hero light-trail canvas */
   const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
