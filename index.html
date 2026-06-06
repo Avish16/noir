@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Exotic Car Collection · New York</title>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0C0E; --panel:#161618; --card:#1A1A1D; --soft:#212126;
+    --line:rgba(255,255,255,.09);
+    --txt:#F4F3F0; --mut:#8C8C92; --dim:#5C5C63;
+    --acc:#E4FF3D; --acc-d:#C9E821;
+    --r:30px; --r-sm:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Switzer',sans-serif;background:var(--bg);color:var(--txt);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;}
+  ::selection{background:var(--acc);color:#0a0a0a}
+  img{display:block;max-width:100%}
+  .pad{padding:0 clamp(16px,3vw,40px)}
+  .label{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--mut);}
+  .label::before{content:'';width:34px;height:1px;background:var(--acc);}
+  .pill{background:var(--acc);color:#0c0c0e;border:none;font-family:'Switzer';font-weight:600;font-size:14px;
+    padding:13px 26px;border-radius:40px;cursor:pointer;transition:transform .2s,box-shadow .2s;white-space:nowrap;}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(228,255,61,.45);}
+  .dim{color:var(--mut);}
+
+  /* ============ HERO CARD ============ */
+  .stage{padding:clamp(10px,1.4vw,18px);}
+  .hero{position:relative;border-radius:var(--r);overflow:hidden;height:min(90vh,820px);min-height:560px;
+    background:linear-gradient(160deg,#2a2a2e,#0f0f11);display:flex;flex-direction:column;}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.92;}
+  .hero::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.05) 30%,rgba(10,10,12,.15) 55%,rgba(10,10,12,.85) 100%);}
+  #fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;mix-blend-mode:screen;opacity:.7;pointer-events:none;}
+
+  .hero-nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(18px,2.4vw,32px);background:rgba(14,14,16,.5);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:2px;}
+  .logo .glyph{width:26px;height:26px;background:var(--txt);border-radius:7px;display:grid;place-items:center;}
+  .logo .glyph svg{width:15px;height:15px}
+  .nav-links{display:flex;gap:26px;}
+  .nav-links a{color:var(--txt);font-size:14px;font-weight:500;opacity:.82;transition:opacity .2s;cursor:pointer;}
+  .nav-links a:hover{opacity:1;color:var(--acc);}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .clk{font-size:12.5px;color:var(--txt);opacity:.7;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;}
+  .clk i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pp 1.8s infinite;}
+  @keyframes pp{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .hero-meta{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;
+    padding:26px clamp(18px,2.4vw,32px);align-items:start;}
+  .hero-meta .col1{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:1.5px;color:rgba(255,255,255,.7);}
+  .hero-meta .col1 .rule{flex:1;height:1px;background:rgba(255,255,255,.25);}
+  .hero-meta .col2{font-size:13px;color:rgba(255,255,255,.85);line-height:1.4;}
+  .hero-meta .col3{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.55;max-width:320px;}
+
+  .hero-bottom{position:relative;z-index:3;margin-top:auto;padding:0 clamp(18px,2.4vw,40px) 22px;}
+  .hero-bottom .idx{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:2px;display:block;margin-bottom:10px;}
+  .hero-bottom h1{font-weight:500;font-size:clamp(40px,6.6vw,86px);line-height:.95;letter-spacing:-2px;
+    animation:rise 1s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  .hero-split{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid rgba(255,255,255,.18);}
+  .hero-split button{background:rgba(14,14,16,.35);backdrop-filter:blur(6px);border:none;
+    color:var(--txt);font-family:'Switzer';font-size:16px;font-weight:500;text-align:left;
+    padding:22px clamp(18px,2.4vw,32px);cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    transition:background .2s;}
+  .hero-split button:first-child{border-right:1px solid rgba(255,255,255,.18);}
+  .hero-split button:hover{background:rgba(228,255,61,.12);}
+  .hero-split button .ar{transition:transform .2s;}
+  .hero-split button:hover .ar{transform:translateX(8px);color:var(--acc);}
+
+  /* ============ ABOUT ============ */
+  .about{padding:clamp(70px,9vw,130px) clamp(16px,3vw,40px);max-width:1320px;margin:0 auto;}
+  .about-grid{display:grid;grid-template-columns:130px 1fr;gap:clamp(20px,4vw,60px);margin-top:30px;align-items:start;}
+  .about-body p.big{font-size:clamp(26px,3.5vw,46px);font-weight:500;line-height:1.22;letter-spacing:-1px;}
+  .about-body p.big .dim{color:var(--dim);}
+  .about-extra{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;max-width:520px;margin-left:auto;
+    font-size:14px;color:var(--mut);line-height:1.7;}
+
+  /* ============ FEATURE (giant brand + car) ============ */
+  .feature{padding:clamp(30px,5vw,70px) clamp(16px,3vw,40px) clamp(60px,8vw,110px);max-width:1320px;margin:0 auto;}
+  .feat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:-2vw;position:relative;z-index:4;}
+  .feat-top .tag{font-size:13px;letter-spacing:3px;color:var(--mut);}
+  .feat-top .mk{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:2px;font-size:15px;}
+  .feat-top .mk svg{width:30px;height:18px}
+  .feat-stage{position:relative;display:grid;place-items:center;padding:10px 0 0;min-height:46vw;max-height:520px;}
+  .giant{font-weight:900;font-size:clamp(80px,18vw,240px);line-height:.8;letter-spacing:-6px;text-align:center;
+    background:linear-gradient(180deg,#fff,#cfcfd4);-webkit-background-clip:text;background-clip:text;color:transparent;
+    position:absolute;top:0;left:0;right:0;z-index:1;user-select:none;}
+  .platform{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:min(70%,640px);height:90px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 0 70px 10px rgba(228,255,61,.06) inset;z-index:2;}
+  .feat-car{position:relative;z-index:3;width:min(74%,760px);
+    filter:drop-shadow(0 40px 50px rgba(0,0,0,.7));
+    -webkit-mask:radial-gradient(120% 130% at 50% 42%,#000 55%,transparent 78%);
+            mask:radial-gradient(120% 130% at 50% 42%,#000 55%,transparent 78%);
+    animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .ghost{position:absolute;top:32%;z-index:2;width:160px;opacity:.18;filter:grayscale(.4) blur(.4px);
+    -webkit-mask:radial-gradient(80% 90% at 50% 45%,#000 50%,transparent 80%);mask:radial-gradient(80% 90% at 50% 45%,#000 50%,transparent 80%);}
+  .ghost.l{left:-30px} .ghost.r{right:-30px}
+  .slider{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:min(60%,520px);height:1px;
+    background:rgba(255,255,255,.18);z-index:4;}
+  .slider .dot{position:absolute;left:14%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;
+    background:var(--bg);border:1px solid rgba(255,255,255,.5);}
+
+  .feat-info{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:36px;align-items:center;
+    margin-top:40px;border-top:1px solid var(--line);padding-top:34px;}
+  .feat-info h3{font-weight:700;font-size:24px;letter-spacing:-.5px;margin-bottom:10px;}
+  .feat-info .desc{font-size:13.5px;color:var(--mut);line-height:1.6;border-left:2px solid var(--acc);padding-left:14px;max-width:280px;}
+  .specs{display:flex;gap:38px;}
+  .specs .s{display:flex;flex-direction:column;gap:6px;}
+  .specs .s .ic{width:22px;height:22px;opacity:.5}
+  .specs .s b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .specs .s b small{font-size:12px;color:var(--mut);font-weight:500;margin-left:4px;}
+  .specs .s span{font-size:11px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;}
+
+  /* ============ MAKES ============ */
+  .makes{padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px);max-width:1320px;margin:0 auto;}
+  .makes .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:30px;}
+  .makes .head p{color:var(--mut);font-size:13.5px;max-width:240px;line-height:1.5;}
+  .makes-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch;}
+  .make{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+    display:grid;place-items:center;padding:30px 14px;min-height:130px;text-align:center;transition:border-color .2s,transform .2s;cursor:pointer;}
+  .make:hover{border-color:rgba(255,255,255,.22);transform:translateY(-3px);}
+  .make .nm{font-weight:600;font-size:17px;letter-spacing:1px;}
+  .make .sub{font-size:10.5px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:5px;}
+  .make.feat{background:linear-gradient(165deg,#26261a,#19190f);border-color:rgba(228,255,61,.35);}
+  .make.feat .crest{width:54px;height:54px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;margin-bottom:12px;}
+  .make.feat .crest svg{width:26px;height:26px}
+  .make.feat .nm{color:var(--acc);font-size:18px;}
+  .makes .foot{display:flex;justify-content:center;margin-top:26px;}
+
+  /* ============ SERVICE ============ */
+  .service{padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px) clamp(50px,7vw,90px);max-width:1320px;margin:0 auto;}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);}
+  .svc-img{height:100%;min-height:380px;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+  .svc-text{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:22px;}
+  .svc-text h2{font-weight:500;font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-1.5px;}
+  .svc-text p{color:var(--mut);font-size:15px;line-height:1.7;max-width:380px;}
+  .svc-text .pill{align-self:flex-start;}
+
+  /* ============ RESERVE (live) ============ */
+  .reserve{padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px);max-width:1320px;margin:0 auto;}
+  .res-card{background:linear-gradient(165deg,var(--panel),#0e0e10);border:1px solid var(--line);border-radius:var(--r);
+    padding:clamp(26px,3.4vw,48px);}
+  .res-card h2{font-weight:500;font-size:clamp(28px,3.6vw,46px);letter-spacing:-1px;margin-bottom:6px;}
+  .res-card .sub{color:var(--mut);font-size:14px;margin-bottom:34px;}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;align-items:end;}
+  .fld{display:flex;flex-direction:column;gap:9px;}
+  .fld label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);}
+  .fld select,.fld input{background:var(--bg);border:1px solid var(--line);color:var(--txt);font-family:'Switzer';
+    font-size:14px;padding:14px;border-radius:12px;outline:none;transition:border-color .2s;}
+  .fld select:focus,.fld input:focus{border-color:var(--acc);}
+  .res-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+    margin-top:32px;border-top:1px solid var(--line);padding-top:28px;}
+  .total{display:flex;align-items:baseline;gap:14px;}
+  .total span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);}
+  .total b{font-weight:700;font-size:clamp(34px,4.4vw,54px);color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-1px;}
+  .live-tag{font-size:12.5px;color:var(--acc);display:flex;align-items:center;gap:8px;}
+  .live-tag i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pp 1.6s infinite;}
+
+  /* ============ FOOTER ============ */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:clamp(40px,6vw,70px) clamp(16px,3vw,40px) 40px;max-width:1320px;margin-left:auto;margin-right:auto;}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:30px;align-items:start;}
+  .foot-brand .tag{color:var(--mut);font-size:13.5px;line-height:1.6;max-width:280px;margin:16px 0 22px;}
+  .foot-col h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;}
+  .foot-col p,.foot-col a{font-size:15px;color:var(--txt);line-height:1.6;display:block;}
+  .foot-col a:hover{color:var(--acc);}
+  .totop{display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
+  .totop .btn{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    display:grid;place-items:center;cursor:pointer;transition:all .2s;}
+  .totop .btn:hover{border-color:var(--acc);background:var(--acc);color:#0c0c0e;}
+  .socials{display:flex;gap:10px;margin-top:24px;}
+  .socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:all .2s;}
+  .socials a:hover{color:var(--acc);border-color:var(--acc);}
+  .copyr{margin-top:40px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:920px){
+    .nav-links{display:none}
+    .hero-meta{grid-template-columns:1fr;gap:8px} .hero-meta .col3{display:none}
+    .feat-info{grid-template-columns:1fr;gap:24px} .specs{gap:24px}
+    .makes-row{grid-template-columns:1fr 1fr} .make.feat{grid-column:span 2}
+    .svc{grid-template-columns:1fr} .svc-img{min-height:240px}
+    .res-grid{grid-template-columns:1fr 1fr} .ghost{display:none}
+    .foot-top{grid-template-columns:1fr 1fr} .clk{display:none}
+  }
+  @media(max-width:560px){ .res-grid{grid-template-columns:1fr} .makes-row{grid-template-columns:1fr} .make.feat{grid-column:span 1} }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section class="stage">
+    <div class="hero">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1724391114112-c83ad59f1d5f?w=2000&q=72&auto=format&fit=crop" alt="luxury car" onerror="this.style.display='none'">
+      <canvas id="fx"></canvas>
+
+      <header class="hero-nav">
+        <div class="logo"><span class="glyph"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L12 5l7 14-7-4z" fill="#0c0c0e"/></svg></span>NOIR</div>
+        <nav class="nav-links">
+          <a onclick="go('reserve')">Reservations</a>
+          <a onclick="go('feature')">Vehicles</a>
+          <a onclick="go('service')">Locations</a>
+          <a onclick="go('makes')">Car Sales</a>
+          <a onclick="go('about')">For Business</a>
+        </nav>
+        <div class="nav-right">
+          <div class="clk"><i></i><span id="clk">--:--:-- NYC</span></div>
+          <button class="pill" onclick="go('reserve')">Contact Us</button>
+        </div>
+      </header>
+
+      <div class="hero-meta">
+        <div class="col1">NEW YORK, USA <span class="rule"></span></div>
+        <div class="col2">Exotic car collection<br>by NOIR</div>
+        <div class="col3">From exotic sports cars to luxury sedans and SUVs, NOIR's Exotic Car Collection offers an exceptional selection and a trusted, personalised service.</div>
+      </div>
+
+      <div class="hero-bottom">
+        <span class="idx">001</span>
+        <h1>Rent the luxury<br>Own the thrill.</h1>
+      </div>
+
+      <div class="hero-split">
+        <button onclick="go('reserve')">Rent a car <span class="ar">→</span></button>
+        <button onclick="go('makes')">Buy a car <span class="ar">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="label">ABOUT US</div>
+    <div class="about-grid">
+      <div></div>
+      <div class="about-body">
+        <p class="big">From exotic sports cars to luxury sedans and SUVs, NOIR's Exotic Car Collection <span class="dim">offers an exceptional selection and NOIR's trusted, personalised service across all five boroughs.</span></p>
+        <p class="about-extra">We provide a selection of the finest luxury cars to hire — from Mercedes-Benz and Porsche to Bentley, Land Cruiser and a variety of fine grand tourers. It's all here to make your New York nights delightful.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE ============ -->
+  <section class="feature" id="feature">
+    <div class="feat-top">
+      <span class="tag">GT-R</span>
+      <span class="mk"><svg viewBox="0 0 40 24" fill="none"><path d="M2 18C8 6 16 6 20 12s12 6 18-6" stroke="#E4FF3D" stroke-width="2" stroke-linecap="round"/></svg>AURUM</span>
+    </div>
+    <div class="feat-stage">
+      <h2 class="giant">AURUM</h2>
+      <img class="ghost l" src="https://images.unsplash.com/photo-1611900713725-864f48309d67?w=400&q=60&auto=format&fit=crop" onerror="this.style.display='none'">
+      <img class="ghost r" src="https://images.unsplash.com/photo-1617646131887-f4da5b39ade4?w=400&q=60&auto=format&fit=crop" onerror="this.style.display='none'">
+      <div class="platform"></div>
+      <img class="feat-car" src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1400&q=75&auto=format&fit=crop" alt="featured car" onerror="this.style.display='none'">
+      <div class="slider"><span class="dot"></span></div>
+    </div>
+    <div class="feat-info">
+      <div>
+        <h3>AURUM F-Type GT-R</h3>
+        <p class="desc">Every tap of the accelerator is a gut punch. A special engine, a small talisman against the boredom of daily life.</p>
+      </div>
+      <div class="specs">
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="#fff" stroke-width="1.6"/></svg><b>450<small>mi</small></b><span>Mileage</span></div>
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 18a8 8 0 1116 0" stroke="#fff" stroke-width="1.6"/><path d="M12 18l5-6" stroke="#fff" stroke-width="1.6"/></svg><b>280<small>km/h</small></b><span>Top speed</span></div>
+        <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M4 9h16M9 3v4M15 3v4" stroke="#fff" stroke-width="1.6"/></svg><b>2024</b><span>Year</span></div>
+      </div>
+      <button class="pill" onclick="go('reserve')">View details</button>
+    </div>
+  </section>
+
+  <!-- ============ MAKES ============ -->
+  <section class="makes" id="makes">
+    <div class="head">
+      <div class="label">POPULAR EXOTIC &amp; LUXURY RENTAL MAKES</div>
+      <p>The finest purveyors of supercars, sports cars and limos.</p>
+    </div>
+    <div class="makes-row">
+      <div class="make"><div><div class="nm">VOLANTE</div><div class="sub">Grand Tourers</div></div></div>
+      <div class="make"><div><div class="nm">CORSA</div><div class="sub">Supercars</div></div></div>
+      <div class="make feat">
+        <div class="crest"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6L21 9l-4.5 4.5L18 21l-6-3-6 3 1.5-7.5L3 9l6.5-1L12 2z" fill="#E4FF3D"/></svg></div>
+        <div class="nm">ASTERIA</div><div class="sub">Hyper Collection</div>
+      </div>
+      <div class="make"><div><div class="nm">REGENT</div><div class="sub">Luxury Sedans</div></div></div>
+      <div class="make"><div><div class="nm">BELLINI</div><div class="sub">Convertibles</div></div></div>
+    </div>
+    <div class="foot"><button class="pill" onclick="go('reserve')">Reserve an Asteria</button></div>
+  </section>
+
+  <!-- ============ SERVICE ============ -->
+  <section class="service" id="service">
+    <div class="svc">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1672512261420-5f5f3e8f0dff?w=1200&q=72&auto=format&fit=crop" alt="service" onerror="this.style.display='none'">
+      <div class="svc-text">
+        <h2>Superior<br>Customer<br>Service</h2>
+        <p>Experience exotic car rentals from a brand known for award-winning service. Our goal is to meet your needs and exceed your expectations. We'll even deliver and collect your exotic vehicle anywhere in New York, at your convenience.</p>
+        <button class="pill" onclick="go('reserve')">View details</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVE (LIVE) ============ -->
+  <section class="reserve" id="reserve">
+    <div class="res-card">
+      <h2>Reserve your machine.</h2>
+      <p class="sub">Pick a car, your dates, and where to drop the keys. Your total updates live.</p>
+      <div class="res-grid">
+        <div class="fld"><label>Vehicle</label>
+          <select id="car">
+            <option data-p="890">Asteria SV — $890/day</option>
+            <option data-p="540">Aurum GT-R — $540/day</option>
+            <option data-p="760">Corsa Sprint — $760/day</option>
+            <option data-p="420">Regent Saloon — $420/day</option>
+            <option data-p="610">Bellini Cabrio — $610/day</option>
+          </select>
+        </div>
+        <div class="fld"><label>Pick-up</label><input type="date" id="d1"></div>
+        <div class="fld"><label>Return</label><input type="date" id="d2"></div>
+        <div class="fld"><label>Delivery to</label><input type="text" value="432 Park Avenue" id="addr"></div>
+      </div>
+      <div class="res-foot">
+        <div>
+          <div class="total"><span>Total</span><b id="total">$0</b></div>
+          <div class="live-tag" style="margin-top:10px"><i></i><span id="avail">17 cars available in NYC right now</span></div>
+        </div>
+        <button class="pill" style="padding:16px 34px;font-size:15px">Confirm reservation →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo"><span class="glyph"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L12 5l7 14-7-4z" fill="#0c0c0e"/></svg></span>NOIR</div>
+        <p class="tag">Every tap of the accelerator is a gut punch. New York's exotic car collection, delivered to your door.</p>
+        <button class="pill" onclick="go('reserve')">Contact Us →</button>
+        <div class="socials">
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 9V7c0-1 .5-1.5 1.5-1.5H17V2h-2.5C12 2 11 3.8 11 6v3H8v3h3v9h3v-9h2.5l.5-3H14z" fill="currentColor"/></svg></a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 5l-9 7L4 5M3 6v12h18V6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Address</h5>
+        <p>224 W 79th St<br>New York, NY 10024<br>USA</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact Us</h5>
+        <a href="tel:+12125550199">+1 (212) 555-0199</a>
+        <a href="mailto:keys@noir.nyc">keys@noir.nyc</a>
+      </div>
+      <div class="totop">
+        <span style="font-size:13px;color:var(--mut)">Back to top</span>
+        <div class="btn" onclick="scrollTo({top:0,behavior:'smooth'})">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="copyr"><span>© 2026 NOIR Motors</span><span>Manhattan · Brooklyn · Queens · Bronx · Staten Island</span></div>
+  </footer>
+
+<script>
+  function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+  /* live NYC clock */
+  function tick(){
+    document.getElementById('clk').textContent =
+      new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' NYC';
+  }
+  tick();setInterval(tick,1000);
+
+  /* live availability ticker */
+  setInterval(()=>{
+    let n=parseInt(document.getElementById('avail').textContent)+(Math.random()>.5?1:-1);
+    n=Math.max(11,Math.min(23,n));
+    document.getElementById('avail').textContent=n+' cars available in NYC right now';
+  },3400);
+
+  /* live price calculator */
+  const car=document.getElementById('car'),d1=document.getElementById('d1'),d2=document.getElementById('d2');
+  const td=new Date(),t2=new Date(Date.now()+2*864e5);
+  d1.value=td.toISOString().slice(0,10);d2.value=t2.toISOString().slice(0,10);
+  function calc(){
+    const p=+car.selectedOptions[0].dataset.p;
+    let days=Math.max(1,Math.round((new Date(d2.value)-new Date(d1.value))/864e5));
+    document.getElementById('total').textContent='$'+(p*days).toLocaleString();
+  }
+  [car,d1,d2].forEach(e=>e.addEventListener('change',calc));calc();
+
+  /* hero light-trail canvas */
+  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+  let W,H,lines=[];
+  function size(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;}
+  size();addEventListener('resize',size);
+  function mk(){return{x:-100,y:Math.random()*H,len:120+Math.random()*260,sp:2+Math.random()*5,
+    w:Math.random()*1.4+.3,a:Math.random()*.4+.08,amp:6+Math.random()*16,ph:Math.random()*6};}
+  for(let i=0;i<26;i++){lines.push(mk());lines[i].x=Math.random()*W;}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    lines.forEach(l=>{
+      l.x+=l.sp; l.ph+=.04;
+      if(l.x-l.len>W){Object.assign(l,mk());}
+      ctx.beginPath();
+      const grd=ctx.createLinearGradient(l.x-l.len,0,l.x,0);
+      grd.addColorStop(0,'rgba(228,255,61,0)');
+      grd.addColorStop(.7,`rgba(228,255,61,${l.a})`);
+      grd.addColorStop(1,`rgba(255,255,255,${l.a*1.2})`);
+      ctx.strokeStyle=grd;ctx.lineWidth=l.w;
+      for(let i=0;i<=l.len;i+=8){
+        const x=l.x-i,y=l.y+Math.sin((l.x-i)*.012+l.ph)*l.amp;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
